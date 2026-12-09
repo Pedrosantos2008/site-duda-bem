@@ -1,0 +1,9 @@
+# Vídeos originais do iPhone (pesados): ficam só no computador
+videos/*.mov
+videos/*.MOV
+
+# Material de referência e ferramentas de teste
+referencias/
+
+# Configuração local do Claude
+.claude/

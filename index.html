@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duda Bem | Videomaker mobile</title>
+<meta name="description" content="Duda Bem, videomaker mobile. Vídeos gravados no celular para eventos, formaturas, cultos e profissionais. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="Duda Bem | Videomaker mobile">
+<meta property="og:description" content="Vídeos gravados no celular para eventos, formaturas, cultos e profissionais.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f3f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Menu flutuante -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#topo">Duda Bem</a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-ink btn-sm mag" href="https://wa.me/5527999081662?text=Oi%20Duda!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+  <!-- Abertura -->
+  <section class="hero" id="topo">
+    <h1 class="hero-name" aria-label="Duda Bem"><span>Duda</span> <span>Bem</span></h1>
+
+    <div class="hero-left">
+      <p class="sign">videomaker mobile</p>
+      <p class="hero-intro">Filmo com o celular, de perto e sem pesar no ambiente. Eventos, formaturas e profissionais que querem mostrar o próprio trabalho.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ink mag" href="https://wa.me/5527999081662?text=Oi%20Duda!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+        <a class="btn btn-line" href="#trabalhos">Ver trabalhos</a>
+      </div>
+    </div>
+
+    <div class="phone" data-open="colacao" data-cursor="Assistir" role="button" tabindex="0" aria-label="Assistir: Colação de grau">
+      <div class="phone-screen">
+        <video class="pv" data-id="colacao" muted playsinline preload="none" poster="videos/capas/colacao.jpg"></video>
+      </div>
+      <span class="phone-island"></span>
+    </div>
+
+    <div class="hero-right">
+      <p class="badge"><span class="dot"></span>Disponível para novos projetos</p>
+      <figure class="polaroid" data-open="crm" data-cursor="Assistir" role="button" tabindex="0" aria-label="Assistir: Assinatura do CRM">
+        <video class="pv" data-id="crm" muted playsinline preload="none" poster="videos/capas/crm.jpg"></video>
+        <figcaption>A assinatura do CRM, em oito segundos.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Destaques estilo stories -->
+  <section class="stories" aria-label="Destaques">
+    <div class="stories-row" id="stories"></div>
+  </section>
+
+  <!-- Frase que acende com a rolagem -->
+  <section class="manifesto" id="sobre">
+    <p class="reveal">A melhor câmera é a que já está na mão quando o momento acontece. Por isso eu gravo com o celular: chego perto, não atrapalho ninguém e entrego vídeos prontos para emocionar e para postar.</p>
+    <p class="sign sign-dark">Duda</p>
+  </section>
+
+  <!-- Portfólio -->
+  <section class="work" id="trabalhos">
+    <div class="work-head">
+      <h2>Trabalhos</h2>
+      <div class="filters" role="tablist" aria-label="Filtrar trabalhos">
+        <button class="chip on" data-f="todos" role="tab" aria-selected="true">Todos</button>
+        <button class="chip" data-f="eventos" role="tab" aria-selected="false">Eventos &amp; momentos</button>
+        <button class="chip" data-f="marcas" role="tab" aria-selected="false">Marcas &amp; profissionais</button>
+      </div>
+    </div>
+    <p class="hint">A cor aparece quando você chega perto. Toque em um vídeo para assistir completo, com som.</p>
+    <div class="reels" id="reels"></div>
+    <div class="wide" id="wide"></div>
+  </section>
+
+  <!-- Faixa de serviços correndo -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- O que eu faço -->
+  <section class="services">
+    <h2>O que eu faço</h2>
+    <ul class="svc-list">
+      <li><span>Eventos e celebrações</span><em>Aniversários, festas e encontros de família.</em></li>
+      <li><span>Formaturas e colações</span><em>Do juramento ao abraço de quem esperou por isso.</em></li>
+      <li><span>Cultos e eventos religiosos</span><em>O louvor, a palavra e as pessoas que fazem a igreja.</em></li>
+      <li><span>Vídeo institucional</span><em>Profissionais e marcas apresentando o próprio serviço.</em></li>
+      <li><span>Reels e TikTok</span><em>Vertical, editado e pronto para postar.</em></li>
+    </ul>
+    <div class="steps">
+      <div class="step"><b>Você chama no WhatsApp</b><p>Conta o que precisa: o evento, a data ou a ideia do vídeo.</p></div>
+      <div class="step"><b>A gente combina tudo</b><p>Estilo, duração e orçamento, do jeito que fizer sentido para você.</p></div>
+      <div class="step"><b>Você recebe o vídeo editado</b><p>Pronto para guardar, enviar para a família ou postar.</p></div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="contact" id="contato">
+    <p class="sign sign-light">vamos lá?</p>
+    <h2>Vamos criar algo juntos?</h2>
+    <p class="contact-sub">Me chama e me conta a sua ideia. O orçamento é feito sob medida para cada projeto.</p>
+    <div class="contact-ctas">
+      <a class="btn btn-snow mag" href="https://wa.me/5527999081662?text=Oi%20Duda!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn-ghost mag" href="https://www.instagram.com/porduda.films/" target="_blank" rel="noopener">Ver o Instagram</a>
+    </div>
+    <dl class="contact-data">
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5527999081662" target="_blank" rel="noopener">+55 27 99908-1662</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/porduda.films/" target="_blank" rel="noopener">@porduda.films</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Duda Bem · Videomaker mobile</span>
+  <button class="share" id="share" type="button">Compartilhar este site</button>
+</footer>
+
+<!-- Player em tela cheia -->
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Vídeo">
+  <div class="player-top">
+    <div><b id="p-title"></b><span id="p-meta"></span></div>
+    <button class="p-close" id="p-close" type="button" aria-label="Fechar">Fechar</button>
+  </div>
+  <div class="player-stage">
+    <button class="p-nav p-prev" id="p-prev" type="button" aria-label="Vídeo anterior">‹</button>
+    <video id="p-video" controls playsinline preload="auto"></video>
+    <button class="p-nav p-next" id="p-next" type="button" aria-label="Próximo vídeo">›</button>
+  </div>
+  <div class="player-cta" id="p-cta">
+    <span>Gostou? Esse pode ser o seu vídeo.</span>
+    <a class="btn btn-snow btn-sm" href="https://wa.me/5527999081662?text=Oi%20Duda!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
