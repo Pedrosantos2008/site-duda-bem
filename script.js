@@ -15,7 +15,7 @@ const VIDEOS = [
   { id:'crm',     file:'videos/web/crm.mp4',     t:'Assinatura do CRM',    cat:'eventos', o:'v', d:8.5,  a:0,    b:8.4 },
   { id:'inss-2',  file:'videos/web/inss-2.mp4',  t:'No escritório · INSS', cat:'marcas',  o:'v', d:24.3, a:14.5, b:20.5 },
   { id:'video-6', file:'videos/web/video-6.mp4', t:'Aniversário',          cat:'eventos', o:'h', d:85,   a:3,    b:10,
-    txt:'Um filme horizontal da festa inteira: a chegada, o bolo, a comida e as brincadeiras.' },
+    txt:'Registro dos principais momentos da comemoração, desde a decoração e o buffet até os parabéns e as interações durante a festa.' },
 ];
 const CATS = { eventos:'Eventos & momentos', marcas:'Corporativo' };
 const SERVICOS = ['Pequenos eventos','Casamentos','Aniversários','Ensaios','Cultos','Corporativo'];
