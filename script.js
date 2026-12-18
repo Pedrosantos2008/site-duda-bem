@@ -11,14 +11,14 @@
 const VIDEOS = [
   { id:'colacao', file:'videos/web/colacao.mp4', t:'Colação de grau',      cat:'eventos', o:'v', d:29.3, a:6,    b:12 },
   { id:'culto',   file:'videos/web/culto.mp4',   t:'Culto',                cat:'eventos', o:'v', d:37.2, a:17,   b:23 },
-  { id:'inss-1',  file:'videos/web/inss-1.mp4',  t:'Organizacional · INSS', cat:'marcas',  o:'v', d:32.2, a:3.5,  b:9.5 },
+  { id:'inss-1',  file:'videos/web/inss-1.mp4',  t:'Corporativo · INSS', cat:'marcas',  o:'v', d:32.2, a:3.5,  b:9.5 },
   { id:'crm',     file:'videos/web/crm.mp4',     t:'Assinatura do CRM',    cat:'eventos', o:'v', d:8.5,  a:0,    b:8.4 },
   { id:'inss-2',  file:'videos/web/inss-2.mp4',  t:'No escritório · INSS', cat:'marcas',  o:'v', d:24.3, a:14.5, b:20.5 },
   { id:'video-6', file:'videos/web/video-6.mp4', t:'Aniversário',          cat:'eventos', o:'h', d:85,   a:3,    b:10,
     txt:'Um filme horizontal da festa inteira: a chegada, o bolo, a comida e as brincadeiras.' },
 ];
-const CATS = { eventos:'Eventos & momentos', marcas:'Organizacional' };
-const SERVICOS = ['Pequenos eventos','Casamentos','Aniversários','Ensaios','Cultos','Organizacional'];
+const CATS = { eventos:'Eventos & momentos', marcas:'Corporativo' };
+const SERVICOS = ['Pequenos eventos','Casamentos','Aniversários','Ensaios','Cultos','Corporativo'];
 
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
