@@ -11,14 +11,14 @@
 const VIDEOS = [
   { id:'colacao', file:'videos/web/colacao.mp4', t:'Colação de grau',      cat:'eventos', o:'v', d:29.3, a:6,    b:12 },
   { id:'culto',   file:'videos/web/culto.mp4',   t:'Culto',                cat:'eventos', o:'v', d:37.2, a:17,   b:23 },
-  { id:'inss-1',  file:'videos/web/inss-1.mp4',  t:'Institucional · INSS', cat:'marcas',  o:'v', d:32.2, a:3.5,  b:9.5 },
+  { id:'inss-1',  file:'videos/web/inss-1.mp4',  t:'Organizacional · INSS', cat:'marcas',  o:'v', d:32.2, a:3.5,  b:9.5 },
   { id:'crm',     file:'videos/web/crm.mp4',     t:'Assinatura do CRM',    cat:'eventos', o:'v', d:8.5,  a:0,    b:8.4 },
   { id:'inss-2',  file:'videos/web/inss-2.mp4',  t:'No escritório · INSS', cat:'marcas',  o:'v', d:24.3, a:14.5, b:20.5 },
   { id:'video-6', file:'videos/web/video-6.mp4', t:'Aniversário',          cat:'eventos', o:'h', d:85,   a:3,    b:10,
     txt:'Um filme horizontal da festa inteira: a chegada, o bolo, a comida e as brincadeiras.' },
 ];
-const CATS = { eventos:'Eventos & momentos', marcas:'Marcas & profissionais' };
-const SERVICOS = ['Eventos','Formaturas','Cultos','Vídeo institucional','Reels e TikTok','Aniversários','Colações de grau','Conteúdo para marcas'];
+const CATS = { eventos:'Eventos & momentos', marcas:'Organizacional' };
+const SERVICOS = ['Pequenos eventos','Casamentos','Aniversários','Ensaios','Cultos','Organizacional'];
 
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
@@ -47,8 +47,10 @@ $('#wide').innerHTML = VIDEOS.filter(v => v.o === 'h').map(v => `
     </figcaption>
   </figure>`).join('');
 
-$('#stories').innerHTML = VIDEOS.map(v => `
-  <button class="story" type="button" data-open="${v.id}"><i><img src="${capa(v)}" alt="" loading="lazy"></i><span>${esc(v.t.split(' · ')[0])}</span></button>`).join('');
+/* Bolinhas de destaque: [id do vídeo, nome que aparece]. Casamento entra aqui quando o vídeo chegar. */
+const DESTAQUES = [['colacao','Pequenos eventos'], ['video-6','Aniversário'], ['culto','Cultos']];
+$('#stories').innerHTML = DESTAQUES.filter(([id]) => byId[id]).map(([id, nome]) => `
+  <button class="story" type="button" data-open="${id}"><i><img src="${capa(byId[id])}" alt="" loading="lazy"></i><span>${esc(nome)}</span></button>`).join('');
 
 $('#marquee').innerHTML = [...SERVICOS, ...SERVICOS].map(s => `<span>${esc(s)}</span>`).join('');
 

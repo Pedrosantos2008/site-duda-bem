@@ -80,10 +80,9 @@ h2{font-size:clamp(34px,5vw,56px)}
 .phone-screen video{width:100%;height:100%;object-fit:cover}
 .phone-island{position:absolute;top:clamp(16px,2.2vh,22px);left:50%;transform:translateX(-50%);width:30%;height:clamp(18px,2.6vh,26px);border-radius:99px;background:#000}
 
-.polaroid{margin:0;width:clamp(170px,15vw,220px);background:#fff;padding:10px 10px 0;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);transform:rotate(3deg);cursor:pointer;transition:transform .5s var(--ease)}
+.polaroid{margin:0;width:clamp(170px,15vw,220px);background:#fff;padding:10px 10px 38px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);transform:rotate(3deg);cursor:pointer;transition:transform .5s var(--ease)}
 .polaroid:hover{transform:rotate(0deg) scale(1.03)}
 .polaroid video{width:100%;aspect-ratio:4/5;object-fit:cover;background:#222}
-.polaroid figcaption{font-size:14px;line-height:1.35;color:var(--ink-2);padding:12px 2px 14px}
 
 /* P&B que ganha cor */
 .pv{filter:grayscale(1) contrast(1.05);transition:filter .8s ease}
@@ -141,14 +140,9 @@ h2{font-size:clamp(34px,5vw,56px)}
 /* Serviços */
 .services{padding:clamp(64px,9vw,120px) var(--gut);max-width:calc(1240px + 2*var(--gut));margin:0 auto}
 .svc-list{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
-.svc-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.svc-list li{padding:clamp(16px,2.2vw,26px) 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
 .svc-list li:hover{padding-left:14px}
-.svc-list span{font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.15}
-.svc-list em{font-style:normal;color:var(--soft);font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,80px)}
-.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
-.step b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
-.step p{margin:8px 0 0;color:var(--soft)}
+.svc-list span{font-size:clamp(30px,4.6vw,60px);font-weight:500;letter-spacing:-.025em;line-height:1.15}
 
 /* Contato */
 .contact{background:var(--night);color:var(--snow);text-align:center;padding:clamp(72px,11vw,150px) var(--gut)}
@@ -213,16 +207,13 @@ h2{font-size:clamp(34px,5vw,56px)}
   .phone{order:2;align-self:flex-start;margin:-9vw 0 0 2vw;height:min(64svh,560px)}
   .hero-left{order:3}
   .hero-right{position:absolute;right:var(--gut);top:calc(114px + 5.4vw + min(27svh,236px));bottom:auto}
-  .polaroid{width:118px;padding:6px 6px 0}
-  .polaroid figcaption{font-size:13px;padding:8px 0 10px}
+  .polaroid{width:118px;padding:6px 6px 24px}
   .hero-left{max-width:none}
   .hero-ctas .btn{flex:1}
   .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;padding-bottom:4px}
   .reels::-webkit-scrollbar{display:none}
   .reels .card{flex:0 0 72%;scroll-snap-align:center}
   .card.h{grid-template-columns:1fr}
-  .svc-list li{grid-template-columns:1fr;gap:4px}
-  .steps{grid-template-columns:1fr}
   .stories-row{justify-content:flex-start}
   .p-nav{width:42px;height:42px;font-size:24px;top:auto;bottom:8px;transform:none}
   .player-stage{padding-bottom:58px}
