@@ -16,7 +16,6 @@ const VIDEOS = [
   { id:'colacao', file:'videos/web/colacao.mp4', t:'Colação de grau',      cat:'eventos', o:'v', d:29.3, a:6,    b:12 },
   { id:'culto',   file:'videos/web/culto.mp4',   t:'Culto',                cat:'eventos', o:'v', d:37.2, a:17,   b:23 },
   { id:'inss-1',  file:'videos/web/inss-1.mp4',  t:'Impulsione a sua marca', cat:'marcas', o:'v', d:32.2, a:3.5,  b:9.5 },
-  { id:'crm',     file:'videos/web/crm.mp4',     t:'Assinatura do CRM',    cat:'eventos', o:'v', d:8.5,  a:0,    b:8.4 },
   { id:'inss-2',  file:'videos/web/inss-2.mp4',  t:'Apresente o seu negócio', cat:'marcas',  o:'v', d:24.3, a:14.5, b:20.5 },
   { id:'video-6', file:'videos/web/video-6.mp4', t:'Aniversário',          cat:'eventos', o:'h', d:85,   a:3,    b:10,
     txt:'Registro dos principais momentos da comemoração, desde a decoração e o buffet até os parabéns e as interações durante a festa.' },
@@ -48,16 +47,21 @@ $('#wed').innerHTML = `
   <div class="wed-text"><h3>Casamento</h3></div>
   ${cas.map(v => cardV(v, v.feat ? ' feat' : ' small')).join('')}`;
 
-$('#reels').innerHTML = VIDEOS.filter(v => v.o === 'v' && v.cat !== 'casamentos').map(v => cardV(v)).join('');
-
-$('#wide').innerHTML = VIDEOS.filter(v => v.o === 'h').map(v => `
+const cardH = v => `
   <figure class="card h" data-open="${v.id}" data-cat="${v.cat}" data-cursor="Assistir" tabindex="0" role="button" aria-label="Assistir: ${esc(v.t)}" style="view-transition-name:c-${v.id}">
     <div class="frame"><video class="pv" data-id="${v.id}" muted playsinline preload="none" poster="${capa(v)}"></video></div>
     <figcaption class="side">
-      <div><p>${esc(v.txt || CATS[v.cat])}</p></div>
+      <p>${esc(v.txt || CATS[v.cat])}</p>
       <span class="play"><i>▶</i>Assistir o filme completo · ${tempo(v.d)}</span>
     </figcaption>
-  </figure>`).join('');
+  </figure>`;
+
+/* Os outros grupos: título + vídeos da categoria, separados por uma linha fina */
+for (const g of ['eventos', 'marcas']) {
+  const lista = VIDEOS.filter(v => v.cat === g);
+  $('#g-' + g).innerHTML = `<div class="grp-text"><h3>${esc(CATS[g])}</h3></div>` +
+    lista.map(v => v.o === 'h' ? cardH(v) : cardV(v)).join('');
+}
 
 /* Bolinhas de destaque: [id do vídeo, nome que aparece] */
 const DESTAQUES = [['colacao','Pequenos eventos'], ['casamento-b','Casamento'], ['video-6','Aniversário'], ['culto','Cultos']];
@@ -93,11 +97,6 @@ if (toque) {
     for (const e of entries) e.target.classList.toggle('on', e.isIntersecting);
   }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
   $$('.card').forEach(c => obsCor.observe(c));
-  const reels = $('#reels');
-  const obsCarrossel = new IntersectionObserver(entries => {
-    for (const e of entries) e.target.classList.toggle('on', e.intersectionRatio > 0.8);
-  }, { root: reels, threshold: [0, 0.8, 1] });
-  if (matchMedia('(max-width:720px)').matches) $$('#reels .card.v').forEach(c => obsCarrossel.observe(c));
 }
 
 /* ---------- Filtro com transição ---------- */
@@ -105,8 +104,7 @@ $$('.chip').forEach(b => b.addEventListener('click', () => {
   const f = b.dataset.f;
   const aplicar = () => {
     $$('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-selected', c === b); });
-    $$('.card').forEach(c => c.classList.toggle('hide', f !== 'todos' && c.dataset.cat !== f));
-    $('#wed').classList.toggle('hide', f !== 'todos' && f !== 'casamentos');
+    $$('[data-g]').forEach(g => g.classList.toggle('hide', f !== 'todos' && g.dataset.g !== f));
   };
   if (document.startViewTransition && !reduz) document.startViewTransition(aplicar); else aplicar();
 }));
@@ -114,7 +112,7 @@ $$('.chip').forEach(b => b.addEventListener('click', () => {
 /* ---------- Player em tela cheia ---------- */
 const player = $('#player'), pv = $('#p-video'), cta = $('#p-cta');
 let atual = -1, ultimoFoco = null;
-const visiveis = () => VIDEOS.filter(v => !$(`.card[data-open="${v.id}"]`)?.classList.contains('hide'));
+const visiveis = () => VIDEOS.filter(v => !$(`.card[data-open="${v.id}"]`)?.closest('[data-g]')?.classList.contains('hide'));
 function abrir(id) {
   const v = byId[id]; if (!v) return;
   ultimoFoco = document.activeElement;
