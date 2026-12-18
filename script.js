@@ -39,13 +39,13 @@ const cardV = (v, extra='') => `
   <figure class="card v${extra}" data-open="${v.id}" data-cat="${v.cat}" data-cursor="Assistir" tabindex="0" role="button" aria-label="Assistir: ${esc(v.t)}" style="view-transition-name:c-${v.id}">
     <video class="pv" data-id="${v.id}" muted playsinline preload="none" poster="${capa(v)}"></video>
     <span class="tag">${esc(v.feat ? 'Destaque' : CATS[v.cat])}</span>
-    <figcaption class="meta"><b>${esc(v.t)}</b><small>${tempo(v.d)}</small></figcaption>
+    <figcaption class="meta"><small>${tempo(v.d)}</small></figcaption>
   </figure>`;
 
 /* Parte do casamento: a noiva grande, as outras duas ao lado */
 const cas = VIDEOS.filter(v => v.cat === 'casamentos');
 $('#wed').innerHTML = `
-  <div class="wed-text"><h3>Casamento</h3><p>Da noiva ao último brinde: a preparação, a decoração e o filme completo do grande dia.</p></div>
+  <div class="wed-text"><h3>Casamento</h3></div>
   ${cas.map(v => cardV(v, v.feat ? ' feat' : ' small')).join('')}`;
 
 $('#reels').innerHTML = VIDEOS.filter(v => v.o === 'v' && v.cat !== 'casamentos').map(v => cardV(v)).join('');
@@ -54,7 +54,7 @@ $('#wide').innerHTML = VIDEOS.filter(v => v.o === 'h').map(v => `
   <figure class="card h" data-open="${v.id}" data-cat="${v.cat}" data-cursor="Assistir" tabindex="0" role="button" aria-label="Assistir: ${esc(v.t)}" style="view-transition-name:c-${v.id}">
     <div class="frame"><video class="pv" data-id="${v.id}" muted playsinline preload="none" poster="${capa(v)}"></video></div>
     <figcaption class="side">
-      <div><h3>${esc(v.t)}</h3><p>${esc(v.txt || CATS[v.cat])}</p></div>
+      <div><p>${esc(v.txt || CATS[v.cat])}</p></div>
       <span class="play"><i>▶</i>Assistir o filme completo · ${tempo(v.d)}</span>
     </figcaption>
   </figure>`).join('');
