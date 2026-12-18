@@ -225,3 +225,20 @@ h2{font-size:clamp(34px,5vw,56px)}
   .phone{clip-path:none}
   .reveal .w{opacity:1}
 }
+
+/* Parte do casamento: a noiva em destaque */
+.wed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:0 var(--gut);max-width:calc(1240px + 2*var(--gut));margin:0 auto 14px}
+.wed.hide{display:none}
+.wed .feat{grid-column:1;grid-row:1/3}
+.wed-text{grid-column:2/4;grid-row:1;align-self:end;padding:8px 4px 6px}
+.wed-text h3{margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.wed-text p{margin:10px 0 0;color:var(--mist);max-width:44ch;font-size:17px}
+.wed .small{grid-row:2;aspect-ratio:auto;min-height:260px}
+.wed .feat .tag{background:var(--snow);color:var(--night);backdrop-filter:none}
+.wed .feat .meta b{font-size:clamp(18px,1.8vw,24px);font-weight:600}
+@media (max-width:720px){
+  .wed{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .wed-text{grid-column:1/-1;grid-row:1;padding:0 0 4px}
+  .wed .feat{grid-column:1/-1;grid-row:2}
+  .wed .small{grid-row:3;aspect-ratio:9/16;min-height:0}
+}
